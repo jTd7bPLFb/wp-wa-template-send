@@ -1,0 +1,40 @@
+name: order_info_request
+category: Utility
+languages: en_US / es_419
+
+Variables:
+  {{1}} customer first name
+  {{2}} order number
+  {{3}} order / product name
+  {{4}} the specific information needed (kept generic — varies per sender)
+
+Sample values (en_US):
+  {{1}} Carlos
+  {{2}} 10428
+  {{3}} Airport transfer - Tocumen to Punta Pacifica
+  {{4}} your flight number and arrival time
+
+Sample values (es_419):
+  {{1}} Carlos
+  {{2}} 10428
+  {{3}} Traslado aeropuerto - Tocumen a Punta Pacifica
+  {{4}} su número de vuelo y hora de llegada
+
+--- en_US body ---
+Hi {{1}}, we need a bit more information about your order #{{2}} ({{3}}) to continue.
+
+Please reply on WhatsApp with: {{4}}
+
+Reply to this message and we'll take it from there.
+
+--- es_419 body ---
+Hola {{1}}, necesitamos un poco más de información sobre su pedido #{{2}} ({{3}}) para continuar.
+
+Por favor responda por WhatsApp con: {{4}}
+
+Responda a este mensaje y continuamos desde ahí.
+
+Notes:
+- TTL: 6 hours recommended (utility templates allow 30 s to 12 h).
+- Footer: business name (optional).
+- Body only — no header.

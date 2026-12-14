@@ -1,0 +1,45 @@
+name: pickup_time_confirmation
+category: Utility
+languages: en_US / es_419
+
+Purpose: confirm a pick-up time and location for an existing order.
+
+Variables:
+  {{1}} customer first name
+  {{2}} order number
+  {{3}} order / product name
+  {{4}} pick-up time (plain text, e.g. "today at 14:30" — NOT a Date variable,
+        so the time is shown exactly as the operator wrote it, in local phrasing)
+  {{5}} pick-up location
+
+Sample values (en_US):
+  {{1}} Carlos
+  {{2}} 10428
+  {{3}} Airport transfer - Tocumen to Punta Pacifica
+  {{4}} today at 14:30
+  {{5}} Tocumen International Airport, arrivals hall
+
+Sample values (es_419):
+  {{1}} Carlos
+  {{2}} 10428
+  {{3}} Traslado aeropuerto - Tocumen a Punta Pacifica
+  {{4}} hoy a las 14:30
+  {{5}} Aeropuerto Internacional de Tocumen, sala de llegadas
+
+--- en_US body ---
+Hi {{1}}, your pick-up for order #{{2}} ({{3}}) is confirmed for {{4}}.
+
+Your driver will meet you at {{5}}. Please reply here if the time no longer works for you.
+
+--- es_419 body ---
+Hola {{1}}, su recogida para el pedido #{{2}} ({{3}}) está confirmada para {{4}}.
+
+Su conductor le esperará en {{5}}. Por favor responda aquí si la hora ya no le sirve.
+
+Notes:
+- TTL: 6 hours recommended.
+- Footer: business name (optional).
+- Body only — no header.
+- A sent message cannot be edited. If the time changes, send the template again
+  with the new {{4}}; consider a separate "pickup_time_changed" template that
+  starts with "Update:" / "Actualización:".

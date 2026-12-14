@@ -1,0 +1,13 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Nothing secret ever belongs in this repo. Keep it that way:
+*.env
+*.key
+*.pem
+*.log
