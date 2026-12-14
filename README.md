@@ -96,4 +96,4 @@ If you do want delivery status, registering a webhook is required — and it mus
 
 ## Licence
 
-MIT — see `LICENSE`.
+BSD 2-Clause (the FreeBSD licence) — see `LICENSE`.
