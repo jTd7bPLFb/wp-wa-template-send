@@ -59,11 +59,70 @@ JSON with templates = all three are right. Error text tells you which one is wro
 | `manage_options` | administrators | Send, Logs, Settings |
 | `wa_ts_send` | granted to a role or user | Send + Logs only; Settings hidden and blocked |
 
-Grant `wa_ts_send` with any of:
+### What “role” and “capability” mean here
 
-- wp-cli: `wp cap add <role> wa_ts_send` or `wp user add-cap <login> wa_ts_send`
-- User Role Editor: tick `wa_ts_send`
-- One-time PHP: `get_role( 'store_admin' )->add_cap( 'wa_ts_send' );` then remove the line — the capability persists in the database
+`wa_ts_send` is a **capability**, not a role. WordPress has no separate “group” concept — users have a role, and roles hold capabilities. Granting `wa_ts_send` adds it *on top of* whatever role the user already has; nothing is taken away.
+
+A capability only appears in the WordPress UI once something holds it. `wa_ts_send` is not attached to any role by default, so it will not show in the roles list until you grant it — that is expected, not a bug.
+
+### List the roles on your site
+
+With wp-cli:
+
+```
+wp role list                       # slug + display name
+wp cap list <role>                 # what that role can do
+wp cap list <role> | grep -c manage_options   # 0 = cannot reach Settings anyway
+wp user list --fields=ID,user_login,roles
+wp user get <login> --fields=roles
+```
+
+Without shell:
+
+- **Users → All Users** — the Role column shows each user’s role; the filter at the top lists every role.
+- **User Role Editor** (plugin) → Users → User Role Editor → the “Select Role” dropdown lists all roles with slugs and user counts.
+- **Members** (plugin) → Members → Roles — same list with capability counts.
+
+In PHP:
+
+```php
+foreach ( wp_roles()->get_names() as $slug => $name ) {
+    echo $slug . ' => ' . $name . "\n";
+}
+```
+
+Note: the UI shows the label (“Shop Manager”) but the commands need the **slug** (`shop_manager`). `wp role list` prints both.
+
+### Grant the capability
+
+Role-level (everyone with that role, now and in the future):
+
+```
+wp cap add <role> wa_ts_send
+```
+
+User-level (sticks to that user regardless of role changes):
+
+```
+wp user add-cap <login> wa_ts_send
+```
+
+Other ways:
+
+- **User Role Editor** → select the role → tick `wa_ts_send` → Update.
+- **Members** → Roles → the role → tick `wa_ts_send`.
+- One-time PHP (then remove the snippet; the capability persists in the database):
+
+```php
+add_action( 'init', function () {
+    $role = get_role( 'store_admin' );   // the role slug
+    if ( $role && ! $role->has_cap( 'wa_ts_send' ) ) {
+        $role->add_cap( 'wa_ts_send' );
+    }
+} );
+```
+
+Do not grant `manage_options` — that exposes the Settings tab and the access token field.
 
 ## Template notes
 
